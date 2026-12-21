@@ -1,0 +1,54 @@
+[
+  {
+    "title": "v2.2 — QoL Updates",
+    "description": "Added simple separators for the different tabs, making the whole Script Hub easier to read and configure."
+  },
+  {
+    "title": "v2.1 — Glacier Guardian Boss",
+    "description": "Added boss controls into the XMAS tab (Auto Fight, Auto Skip Wait, Boss Difficulty), and added Rejoin & Server Hop buttons in Settings."
+  },
+  {
+    "title": "v2.0 — Christmas Event",
+    "description": "Added support for the Christmas Event.\nAdded Auto Give Gifts (Houses): teleports to every house that wants a gift and delivers it."
+  },
+  {
+    "title": "v1.9 — Easter Event Pt. 2",
+    "description": "Added support for the Easter Event Pt. 2"
+  },
+  {
+    "title": "v1.8 — Inventory Egg Hatching",
+    "description": "Added Auto Hatch Inventory Egg toggle to the Farming tab.\nIncludes configurable egg name and hatch amount."
+  },
+  {
+    "title": "v1.7 — Minor fixes",
+    "description": "Added some more stuff for the St. Patrick's event, since Pt.2 has been released."
+  },
+  {
+    "title": "v1.6 — Anti AFK",
+    "description": "Added an Anti AFK toggle to the Settings tab, enabled by default."
+  },
+  {
+    "title": "v1.5 — Hatch Amount",
+    "description": "Added a configurable Hatch Amount global and input box to the Farming tab.\nControls how many eggs are hatched per cycle. Defaults to 12."
+  },
+  {
+    "title": "v1.4 — Reorganization",
+    "description": "Tabs reorganized by type: Farming, St. Patrick's Event, Update Log, Settings.\nGift amount is now configurable."
+  },
+  {
+    "title": "v1.3 — St. Patrick's Event",
+    "description": "Added St. Patrick's Event tab with Auto Gift, Auto Collect Pickup, and Auto Claim Chest.\nAuto Gift and Auto Spin Wheel now have a name/prefix input."
+  },
+  {
+    "title": "v1.2 — Auto Hatch",
+    "description": "Added Auto Hatch toggle with an Egg Name input box.\nSupports any egg name the game uses."
+  },
+  {
+    "title": "v1.1 — Webhook Updates",
+    "description": "Added Settings tab with Discord Webhook support.\nSends Bubbles, and Egg Hatches to your webhook every 60 seconds."
+  },
+  {
+    "title": "v1.0 — Initial Release",
+    "description": "First release of Xan Labs.\nFeatures: Auto Pick Clovers, Auto Complete Obby (30s delay), Auto Spin Wheel, Auto Blow & Sell Bubble."
+  }
+]

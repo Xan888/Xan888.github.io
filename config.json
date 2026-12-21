@@ -3,7 +3,6 @@
 
   "siteName": "Xan Labs",
   "tagline": "The most powerful Roblox script hub.",
-  "version": "v1.0.0",
   "author": "Xan",
 
   "status": "online",
@@ -41,16 +40,6 @@
     "features":    ["Feature 1", "Feature 2", "Feature 3"],
     "status":      "active"
   },
-
-  "changelog": [
-    {
-      "version": "v1.0.0",
-      "date":    "2026-03-14",
-      "label":   "release",
-      "_label_options": "release | update | fix | hotfix",
-      "notes":   "Initial release. BGSI Auto Farm & Teleport live."
-    }
-  ],
 
   "keySystemFaq": [
     {

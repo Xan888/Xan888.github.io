@@ -141,7 +141,7 @@
     .changelog-label.fix     { color:var(--warning); background:rgba(160,144,96,.1);  border:1px solid rgba(160,144,96,.2); }
     .changelog-label.hotfix  { color:var(--error);   background:rgba(160,106,106,.1); border:1px solid rgba(160,106,106,.2); }
     .changelog-date { font-size:11px; color:var(--muted); margin-left:auto; }
-    .changelog-notes { font-size:14px; color:var(--muted); line-height:1.6; font-weight:300; }
+    .changelog-notes { font-size:14px; color:var(--muted); line-height:1.6; font-weight:300; white-space:pre-line; }
     #faq { padding: 100px 0; }
     .faq-list { max-width: 680px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
     .faq-item { background:var(--surface); border:1px solid var(--border); border-radius:12px; overflow:hidden; transition:border-color .3s; }
@@ -308,11 +308,42 @@
 
     fetch('config.json').then(r=>r.json()).then(C=>init(C)).catch(e=>console.error(e));
 
+    async function loadUpdateLog() {
+      const list = document.getElementById('changelog-list');
+      try {
+        const response = await fetch('updatelog.json');
+        if (!response.ok) throw new Error('Could not load update log');
+        const entries = await response.json();
+        const versions = entries.map(entry => entry.title.match(/^v(\d+(?:\.\d+)*)/i)?.[0]).filter(Boolean);
+        const latest = versions.sort((a, b) => b.localeCompare(a, undefined, { numeric: true }))[0];
+        if (latest) {
+          document.getElementById('footer-version').textContent = latest;
+          document.getElementById('hero-badge-label').textContent =
+            latest + (siteStatus ? ' — ' + siteStatus : '');
+        }
+        entries.forEach(entry => {
+          const item = document.createElement('div');
+          item.className = 'changelog-item';
+          item.innerHTML = '<div class="changelog-dot update"><div class="changelog-dot-inner"></div></div><div style="flex:1"><div class="changelog-meta"><span class="changelog-version"></span></div><p class="changelog-notes"></p></div>';
+          item.querySelector('.changelog-version').textContent = entry.title;
+          item.querySelector('.changelog-notes').textContent = entry.description;
+          list.appendChild(item);
+        });
+      } catch (error) {
+        list.textContent = 'The update log could not be loaded. Please try again later.';
+        console.error(error);
+      }
+    }
+    let siteStatus = '';
+    loadUpdateLog();
+
     async function init(C) {
       const dot = document.getElementById('nav-status-dot');
       dot.classList.add(C.status);
       document.getElementById('nav-status-text').textContent = C.statusMessages[C.status];
-      document.getElementById('hero-badge-label').textContent = C.version + ' — ' + C.statusMessages[C.status];
+      siteStatus = C.statusMessages[C.status] || '';
+      const currentVersion = document.getElementById('footer-version').textContent;
+      document.getElementById('hero-badge-label').textContent = [currentVersion, siteStatus].filter(Boolean).join(' — ');
       document.getElementById('hero-tagline').textContent = C.tagline;
       document.getElementById('hero-cta').href = C.keySystemUrl;
       const mainScript = C.mainScript || '';
@@ -322,7 +353,6 @@
       });
       document.getElementById('footer-logo').textContent = C.siteName;
       document.getElementById('footer-author').textContent = C.author;
-      document.getElementById('footer-version').textContent = C.version;
 
       const gamesGrid = document.getElementById('games-grid');
       if (!C.games || C.games.length === 0) {
@@ -359,22 +389,6 @@
           }
         });
       }
-
-      const cl = document.getElementById('changelog-list');
-      C.changelog.slice(0,6).forEach(e => {
-        cl.innerHTML += `
-          <div class="changelog-item">
-            <div class="changelog-dot ${e.label}"><div class="changelog-dot-inner"></div></div>
-            <div style="flex:1">
-              <div class="changelog-meta">
-                <span class="changelog-version">${e.version}</span>
-                <span class="changelog-label ${e.label}">${e.label}</span>
-                <span class="changelog-date">${e.date}</span>
-              </div>
-              <p class="changelog-notes">${e.notes}</p>
-            </div>
-          </div>`;
-      });
 
       document.getElementById('keysystem-cta').href = C.keySystemUrl || '/keysystem';
       const ksf = document.getElementById('keysystem-faq');
