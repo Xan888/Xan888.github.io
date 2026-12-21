@@ -25,7 +25,7 @@
       "name":        "Bubble Gum Simulator Infinity",
       "shortName":   "BGSI",
       "description": "Full-featured auto farming & logging script for BGSI.",
-      "features":    ["Auto Farm", "Webhook logging"],
+      "features":    ["Auto Farm", "Auto Hatch", "Inventory Egg Hatching", "Boss Auto Fight", "Auto Give Gifts", "Auto Spin Wheel"],
       "status":      "active",
       "_status_options": "active | beta | updating | coming_soon"
     }
