@@ -16,7 +16,7 @@
   "keySystemUrl":  "/keysystem",
   "keySuccessUrl": "/keysystem/success",
 
-  "mainScript": "loadstring(game:HttpGet(\"https://raw.githubusercontent.com/Xan888/XanLabs/refs/heads/main/init.lua\"))()",
+  "mainScript": "loadstring(game:HttpGet(\"https://cdn.luaprotect.dev/u/a337a0/TRfmCa_VejZDjpS-\"))()",
 
   "games": [
     {
